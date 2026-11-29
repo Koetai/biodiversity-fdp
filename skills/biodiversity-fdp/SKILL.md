@@ -1,11 +1,11 @@
 ---
 name: biodiversity-fdp
-description: Find and query biodiversity data through the Koetai Biodiversity FAIR Data Point (GBIF, iNaturalist, BHL, Plazi, UniProt, OpenStreetMap, GeoNames, FLAIR-GG), including SPARQL over its DCAT metadata and Comunica federation. Use for questions about species occurrences, taxonomy, biodiversity literature, germplasm, or where and how to get these data.
+description: Find and query biodiversity data through Data Platter, the Koetai biodiversity FAIR Data Point (GBIF, iNaturalist, BHL, Plazi, UniProt, OpenStreetMap, GeoNames, FLAIR-GG), including SPARQL over its DCAT metadata and Comunica federation. Use for questions about species occurrences, taxonomy, biodiversity literature, germplasm, or where and how to get these data.
 ---
 
-# Biodiversity FAIR Data Point
+# Data Platter (biodiversity FAIR Data Point)
 
-The FDP at https://koetai.github.io/biodiversity-fdp/ is a static DCAT index over
+Data Platter (formerly Biodiversity FDP) at https://koetai.github.io/biodiversity-fdp/ is a static DCAT index over
 biodiversity infrastructures. **The catalog files are the source of truth** — read
 them instead of relying on memory, because endpoints, snapshots, and counts change.
 

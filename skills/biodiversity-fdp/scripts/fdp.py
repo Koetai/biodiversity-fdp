@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Catalog-driven helper for the Koetai Biodiversity FAIR Data Point.
+"""Catalog-driven helper for Data Platter, the Koetai biodiversity FAIR Data Point.
 
 The FDP catalog files are the single source of truth: this script reads them
 at run time, so new catalogs, datasets and distributions show up without

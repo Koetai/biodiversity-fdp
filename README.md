@@ -1,4 +1,6 @@
-# Biodiversity FDP
+# Data Platter
+
+*Formerly Biodiversity FDP. Only the name changed: the repository, the IRIs and the w3id namespace (`https://w3id.org/biodiversity-fdp/`) stay as they are, so existing links keep working.*
 
 Static [FAIR Data Point](https://specs.fairdatapoint.org/) profiles for biodiversity infrastructures, served as Turtle straight from GitHub.
 For every resource, the profile lists all the ways to obtain it: native portals and APIs, bulk files, cloud buckets, and copies in aggregators (GBIF, QLever, Koetai).

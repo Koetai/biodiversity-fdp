@@ -1,6 +1,6 @@
 {
   "$comment": "The one file that makes this FDP ecosystem yours. Engine code (scripts/, site/, workflows) reads everything instance-specific from here.",
-  "name": "Biodiversity FDP",
+  "name": "Data Platter",
   "repository": "Koetai/biodiversity-fdp",
   "branch": "main",
   "siteUrl": "https://koetai.github.io/biodiversity-fdp/",
