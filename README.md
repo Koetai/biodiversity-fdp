@@ -2,7 +2,7 @@
 
 *Formerly Biodiversity FDP. Only the name changed: the repository, the IRIs and the w3id namespace (`https://w3id.org/biodiversity-fdp/`) stay as they are, so existing links keep working.*
 
-Static [FAIR Data Point](https://specs.fairdatapoint.org/) profiles for biodiversity infrastructures, served as Turtle straight from GitHub.
+Lean [FAIR Data Point](https://specs.fairdatapoint.org/) profiles for biodiversity infrastructures, served as Turtle straight from GitHub.
 For every resource, the profile lists all the ways to obtain it: native portals and APIs, bulk files, cloud buckets, and copies in aggregators (GBIF, QLever, Koetai).
 Provenance is kept, not deduplicated. For example, the iNaturalist research-grade subset appears as a distribution of iNaturalist and is also inside GBIF.
 
@@ -71,7 +71,7 @@ The viewer uses a full Turtle parser, so any valid Turtle works. The house style
 
 ## Viewer (GitHub Pages)
 
-`site/` is a static, public FDP browser: plain HTML and JS, no server.
+`site/` is a lean, public FDP browser: plain HTML and JS, no server.
 It fetches the index Turtle, follows `rdfs:seeAlso` to every sub-catalog, and parses everything in the browser with [N3.js](https://github.com/rdfjs/N3.js).
 You browse index → catalog → dataset → "ways to get it", and can filter by access method.
 Data services and `prov:wasDerivedFrom` links resolve across catalogs.
