@@ -12,9 +12,9 @@
 
 <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/flair-gg-fdp/>
     a fdp:MetadataService, r3d:Repository ;
-    dcterms:title "FLAIR-GG FAIR Data Point — Biodiversity FDP"@en ;
+    dcterms:title "FLAIR-GG FAIR Data Point — Data Platter"@en ;
     dcterms:publisher :publisher-curator ;
-    dcterms:modified "2026-10-07"^^xsd:date ;
+    dcterms:modified "2026-11-29"^^xsd:date ;
     fdp:hasCatalog <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/flair-gg-fdp/catalog.ttl#catalog> .
 
 <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/flair-gg-fdp/catalog.ttl#catalog>

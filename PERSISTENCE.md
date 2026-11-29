@@ -1,6 +1,6 @@
 # Persistence policy
 
-This policy covers the Biodiversity FDP metadata in this repository: the Turtle files under `fdp/`, and the website at <https://koetai.github.io/biodiversity-fdp/>.
+This policy covers the Data Platter metadata in this repository: the Turtle files under `fdp/`, and the website at <https://koetai.github.io/biodiversity-fdp/>.
 
 ## What is kept
 

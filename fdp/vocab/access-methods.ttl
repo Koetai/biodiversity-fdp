@@ -8,9 +8,9 @@
 
 am:scheme
     a skos:ConceptScheme ;
-    dcterms:title "Biodiversity FDP — access methods"@en ;
+    dcterms:title "Data Platter — access methods"@en ;
     dcterms:description "Ways a distribution can be obtained: browsing, APIs, query endpoints, bulk files, cloud buckets and mirrors in aggregators."@en ;
-    dcterms:modified "2026-10-06"^^xsd:date ;
+    dcterms:modified "2026-11-29"^^xsd:date ;
     skos:hasTopConcept am:web-portal , am:rest-api , am:sparql-endpoint , am:bulk-download ,
         am:cloud-object-storage , am:darwin-core-archive , am:rdf-dump , am:source-repository ,
         am:aggregator-mirror , am:oai-pmh , am:sql-query , am:change-feed .
