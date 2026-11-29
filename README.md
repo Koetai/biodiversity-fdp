@@ -84,3 +84,18 @@ Data services and `prov:wasDerivedFrom` links resolve across catalogs.
   ```
 
 The viewer derives the repository, branch and edit links from the index's own URIs, so `scripts/set-base.sh` is the only thing to run after renaming the repo.
+
+## SPARQL with Comunica
+
+The viewer has a SPARQL page at [`#/query`](https://koetai.github.io/biodiversity-fdp/#/query), powered by [Comunica](https://comunica.dev/) running in the browser.
+
+- **The FDP itself** is a source: the Turtle the viewer has already loaded, one named graph per file, queried as a union default graph (`GRAPH ?file { … }` tells you which file says what).
+- **Every SPARQL endpoint the catalogs describe** (an `am:sparql-endpoint` distribution with a `dcat:endpointURL`) can be ticked as a source, and any other endpoint URL can be added. Several sources are federated by Comunica; a single endpoint gets the whole query.
+- **Permalinks**: `#/query?q=<sparql>&s=fdp&s=<endpoint>` (add `run=1` to run on open).
+- Endpoints are called from the browser, so they need CORS. Keep heavy joins over GBIF, OSM, UniProt and Wikidata inside QLever with `SERVICE`.
+
+Comunica is vendored as `site/vendor/comunica-browser.js` and only loaded when the page is opened. Rebuild or upgrade it with `scripts/build-comunica.sh [version]` (needs Node.js).
+
+## AI agents
+
+`skills/biodiversity-fdp/` is an agent skill (`SKILL.md` plus `scripts/fdp.py`) that teaches an AI assistant to navigate this FDP from its catalog files, pick an access method per question, run SPARQL per endpoint, and use Comunica for queries over the metadata and federation (`fdp.py metadata`, `fdp.py federate`).
