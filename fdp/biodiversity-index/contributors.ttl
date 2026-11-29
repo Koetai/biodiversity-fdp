@@ -9,32 +9,39 @@
 # Do not edit by hand; it is rewritten on every deploy.
 
 <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/biodiversity-index/>
-    dcterms:contributor :contributor-andrawaag , :contributor-markwilkinson .
+    dcterms:contributor :contributor-andrawaag , :contributor-markwilkinson , :contributor-claude .
 
 <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/bhl-fdp/catalog.ttl#catalog>
-    dcterms:creator :contributor-andrawaag .
+    dcterms:creator :contributor-andrawaag ;
+    dcterms:contributor :contributor-claude .
 
 <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/flair-gg-fdp/catalog.ttl#catalog>
     dcterms:creator :contributor-andrawaag ;
-    dcterms:contributor :contributor-markwilkinson .
+    dcterms:contributor :contributor-markwilkinson , :contributor-claude .
 
 <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/gbif-fdp/catalog.ttl#catalog>
-    dcterms:creator :contributor-andrawaag .
+    dcterms:creator :contributor-andrawaag ;
+    dcterms:contributor :contributor-claude .
 
 <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/geonames-fdp/catalog.ttl#catalog>
-    dcterms:creator :contributor-andrawaag .
+    dcterms:creator :contributor-andrawaag ;
+    dcterms:contributor :contributor-claude .
 
 <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/inaturalist-fdp/catalog.ttl#catalog>
-    dcterms:creator :contributor-andrawaag .
+    dcterms:creator :contributor-andrawaag ;
+    dcterms:contributor :contributor-claude .
 
 <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/openstreetmap-fdp/catalog.ttl#catalog>
-    dcterms:creator :contributor-andrawaag .
+    dcterms:creator :contributor-andrawaag ;
+    dcterms:contributor :contributor-claude .
 
 <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/plazi-fdp/catalog.ttl#catalog>
-    dcterms:creator :contributor-andrawaag .
+    dcterms:creator :contributor-andrawaag ;
+    dcterms:contributor :contributor-claude .
 
 <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/uniprot-fdp/catalog.ttl#catalog>
-    dcterms:creator :contributor-andrawaag .
+    dcterms:creator :contributor-andrawaag ;
+    dcterms:contributor :contributor-claude .
 
 :contributor-andrawaag
     a foaf:Person, prov:Agent ;
@@ -57,3 +64,13 @@
     foaf:depiction <https://avatars.githubusercontent.com/u/986414?v=4> .
 
 <https://github.com/markwilkinson> a foaf:OnlineAccount ; foaf:accountServiceHomepage <https://github.com> ; foaf:accountName "markwilkinson" .
+
+:contributor-claude
+    a foaf:Person, prov:Agent ;
+    foaf:name "Claude" ;
+    foaf:nick "claude" ;
+    foaf:account <https://github.com/claude> ;
+    owl:sameAs <http://www.wikidata.org/entity/Q118876059> ;
+    foaf:depiction <https://avatars.githubusercontent.com/u/81847?v=4> .
+
+<https://github.com/claude> a foaf:OnlineAccount ; foaf:accountServiceHomepage <https://github.com> ; foaf:accountName "claude" .
