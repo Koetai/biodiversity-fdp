@@ -406,7 +406,7 @@ function renderChrome() {
   $('topright').innerHTML = (repo ? `<a class="btn ghost" href="https://github.com/${esc(repo.org)}/${esc(repo.name)}" target="_blank" rel="noopener">GitHub</a>` : '') +
     `<a class="btn" href="${esc(indexModel.file)}" target="_blank" rel="noopener">Turtle</a>`;
   $('footer').innerHTML = `<div><div class="lockup">${LOGO}<span>${esc(name)}</span></div>
-      A static FAIR Data Point, rendered in your browser with <a href="https://github.com/rdfjs/N3.js" target="_blank" rel="noopener">N3.js</a>
+      A lean FAIR Data Point, rendered in your browser with <a href="https://github.com/rdfjs/N3.js" target="_blank" rel="noopener">N3.js</a>
       and queryable with <a href="https://comunica.dev/" target="_blank" rel="noopener">Comunica</a>.</div>
     <div>${footerCredits()}
       Browse another FDP with <span class="mono">?index=&lt;url&gt;</span>${templateCredit()}</div>`;

@@ -1,6 +1,6 @@
 # {{name}}
 
-A static [FAIR Data Point](https://specs.fairdatapoint.org/) published from this repository and browsable at **<{{siteUrl}}>**.
+A lean [FAIR Data Point](https://specs.fairdatapoint.org/) published from this repository and browsable at **<{{siteUrl}}>**.
 
 Each catalog describes one resource and every way to obtain it: portals, APIs, SPARQL endpoints, bulk files, cloud buckets and copies in aggregators. Each way is typed with an access method and comes with a "How to get it" recipe.
 

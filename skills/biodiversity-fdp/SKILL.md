@@ -5,7 +5,7 @@ description: Find and query biodiversity data through Data Platter, the Koetai b
 
 # Data Platter (biodiversity FAIR Data Point)
 
-Data Platter (formerly Biodiversity FDP) at https://koetai.github.io/biodiversity-fdp/ is a static DCAT index over
+Data Platter (formerly Biodiversity FDP) at https://koetai.github.io/biodiversity-fdp/ is a lean FAIR Data Point: a DCAT index over
 biodiversity infrastructures. **The catalog files are the source of truth** — read
 them instead of relying on memory, because endpoints, snapshots, and counts change.
 
