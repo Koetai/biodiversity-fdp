@@ -366,20 +366,16 @@ function methodsInUse() {
 // ── Routing ─────────────────────────────────────────────────────────────────
 // #/                         index
 // #/search?q=…&m=<method>    search over all distributions
-// #/query?q=…&s=…           SPARQL over the FDP and its endpoints, with Comunica (query.js)
 // #/<catalog>                catalog
 // #/<catalog>/<dataset>      dataset
 
 window.addEventListener('hashchange', route);
 function route() {
-  const h = location.hash.replace(/^#\/?/, '');
-  const cut = h.indexOf('?');
-  const [path, query] = cut < 0 ? [h, ''] : [h.slice(0, cut), h.slice(cut + 1)];
+  const [path, query] = location.hash.replace(/^#\/?/, '').split('?');
   const [key, ds] = path.split('/').filter(Boolean).map(decodeURIComponent);
   if (key === 'search') showSearch(new URLSearchParams(query || ''));
   else if (key === 'contributors') showContributors();
   else if (key === 'fair') showFair();
-  else if (key === 'query' && typeof showQuery === 'function') showQuery(new URLSearchParams(query || ''));
   else if (key && ds) showDataset(key, ds);
   else if (key) showCatalog(key);
   else showIndex();
@@ -396,7 +392,6 @@ function renderChrome() {
   const [word, ...rest] = name.split(' ');
   $('lockup').innerHTML = `${LOGO}<span>${esc(word)}${rest.length ? ` <span class="sub">${esc(rest.join(' '))}</span>` : ''}</span>`;
   $('topnav').innerHTML = `<a href="#catalogs">Catalogs</a><a href="${searchHref()}">Search</a>` +
-    (typeof showQuery === 'function' ? '<a href="#/query">SPARQL</a>' : '') +
     (contributors ? '<a href="#/contributors">Contributors</a>' : '') +
     (fairReport ? '<a href="#/fair">FAIR tests</a>' : '') +
     (repo ? link(`https://github.com/${repo.org}/${repo.name}#readme`, 'About') +
@@ -406,8 +401,7 @@ function renderChrome() {
   $('topright').innerHTML = (repo ? `<a class="btn ghost" href="https://github.com/${esc(repo.org)}/${esc(repo.name)}" target="_blank" rel="noopener">GitHub</a>` : '') +
     `<a class="btn" href="${esc(indexModel.file)}" target="_blank" rel="noopener">Turtle</a>`;
   $('footer').innerHTML = `<div><div class="lockup">${LOGO}<span>${esc(name)}</span></div>
-      A lean FAIR Data Point, rendered in your browser with <a href="https://github.com/rdfjs/N3.js" target="_blank" rel="noopener">N3.js</a>
-      and queryable with <a href="https://comunica.dev/" target="_blank" rel="noopener">Comunica</a>.</div>
+      A static FAIR Data Point, rendered in your browser with <a href="https://github.com/rdfjs/N3.js" target="_blank" rel="noopener">N3.js</a>.</div>
     <div>${footerCredits()}
       Browse another FDP with <span class="mono">?index=&lt;url&gt;</span>${templateCredit()}</div>`;
   // "Catalogs" in the top bar scrolls on the index, navigates elsewhere.
