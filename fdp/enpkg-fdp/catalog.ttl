@@ -1,0 +1,107 @@
+@prefix dcat:    <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix fdp:     <https://w3id.org/fdp/fdp-o#> .
+@prefix r3d:     <http://www.re3data.org/schema/3-0#> .
+@prefix am:      <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/vocab/access-methods.ttl#> .
+@prefix :        <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/enpkg-fdp/> .
+
+<https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/enpkg-fdp/>
+    a fdp:MetadataService, r3d:Repository ;
+    dcterms:title "ENPKG - Experimental Natural Products Knowledge Graph FAIR Data Point — Data Platter"@en ;
+    # Both addresses identify it: the canonical IRI and the website that serves it (FAIR tests use the latter).
+    dcterms:identifier "https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/enpkg-fdp/" , "https://koetai.github.io/biodiversity-fdp/fdp/enpkg-fdp/catalog.ttl" ;
+    dcterms:publisher :publisher-source ;
+    dcterms:modified "2026-12-11"^^xsd:date ;
+    fdp:hasCatalog <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/enpkg-fdp/catalog.ttl#catalog> .
+
+<https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/enpkg-fdp/catalog.ttl> foaf:primaryTopic <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/enpkg-fdp/> .
+
+<https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/enpkg-fdp/catalog.ttl#catalog>
+    a dcat:Catalog ;
+    dcterms:title "ENPKG - Experimental Natural Products Knowledge Graph"@en ;
+    dcterms:identifier "https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/enpkg-fdp/catalog.ttl#catalog" , "https://koetai.github.io/biodiversity-fdp/fdp/enpkg-fdp/catalog.ttl#catalog" ;
+    dcterms:description "RDF knowledge graph that links natural-product extracts (source taxon, plant part, bioactivity screening results) to their untargeted LC-MS/MS metabolomics features and to the structural (SIRIUS/CSI:FingerID, ISDB) and chemical-class (CANOPUS) annotations computed for each feature, with links out to Wikidata and ChEMBL. It currently holds about 3,860 LC-MS analyses from three MassIVE datasets, including the 1,600 plant extracts of the Pierre Fabre library (MSV000087728) and 337 Korean medicinal plants (MSV000093464)."@en ;
+    dcterms:publisher :publisher-source ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dcat:landingPage <https://enpkg.commons-lab.org/> ;
+    dcat:dataset :enpkg-live , :enpkg-v0-1-0 .
+
+:enpkg-live
+    a dcat:Dataset ;
+    dcterms:title "ENPKG live graph (GraphDB)"@en ;
+    dcterms:description "The current ENPKG graph as loaded in the public GraphDB repository. It is updated whenever new samples are processed with the ENPKG workflow, so it is more recent than the Zenodo dumps."@en ;
+    dcat:version "live" ;
+    dcterms:publisher :publisher-source ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dcat:distribution :dist-enpkg-home-page , :dist-enpkg-sparql-endpoint-graphdb , :dist-graphdb-workbench-with-saved , :dist-enpkg-rdf-vocabulary , :dist-enpkg-full-workflow-on-github .
+
+:dist-enpkg-home-page
+    a dcat:Distribution ;
+    dcterms:title "ENPKG home page"@en ;
+    dcterms:description "How to get it: Open the page for links to the GraphDB workbench, the vocabulary and the code. The page carries Bioschemas DataCatalog markup."@en ;
+    dcterms:type am:web-portal ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/html> ;
+    dcat:accessURL <https://enpkg.commons-lab.org/> .
+
+:dist-enpkg-sparql-endpoint-graphdb
+    a dcat:Distribution ;
+    dcterms:title "ENPKG SPARQL endpoint (GraphDB repository ENPKG)"@en ;
+    dcterms:description "How to get it: SPARQL 1.1 protocol over GET or POST, no key needed. Send Accept: application/sparql-results+json. CORS is open, so browser clients and Comunica work. Main prefix: enpkg: <https://enpkg.commons-lab.org/kg/>."@en ;
+    dcterms:type am:sparql-endpoint ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/application/sparql-results+json> ;
+    dcat:accessService :svc-dist-enpkg-sparql-endpoint-graphdb ;
+    dcat:accessURL <https://enpkg.commons-lab.org/graphdb/repositories/ENPKG> .
+
+:svc-dist-enpkg-sparql-endpoint-graphdb
+    a dcat:DataService ;
+    dcterms:title "ENPKG SPARQL endpoint (GraphDB repository ENPKG)"@en ;
+    dcat:endpointURL <https://enpkg.commons-lab.org/graphdb/repositories/ENPKG> ;
+    dcterms:conformsTo <https://www.w3.org/TR/sparql11-protocol/> ;
+    dcterms:publisher :publisher-source .
+
+:dist-graphdb-workbench-with-saved
+    a dcat:Distribution ;
+    dcterms:title "GraphDB workbench with saved example queries"@en ;
+    dcterms:description "How to get it: Write and run SPARQL in the browser. The paper's example queries are saved: open one with ?savedQueryName=<name>&owner=admin, e.g. count_features_with_same_isdb_and_sirius_annot."@en ;
+    dcterms:type am:web-portal ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/html> ;
+    dcat:accessURL <https://enpkg.commons-lab.org/graphdb/sparql> .
+
+:dist-enpkg-rdf-vocabulary
+    a dcat:Distribution ;
+    dcterms:title "ENPKG RDF vocabulary"@en ;
+    dcterms:description "How to get it: Documentation of every class and property under https://enpkg.commons-lab.org/kg/ (vocabulary v0.1.0, CC BY-NC-SA 4.0)."@en ;
+    dcterms:type am:web-portal ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/html> ;
+    dcat:accessURL <https://enpkg.commons-lab.org/doc/index.html> .
+
+:dist-enpkg-full-workflow-on-github
+    a dcat:Distribution ;
+    dcterms:title "enpkg_full workflow on GitHub"@en ;
+    dcterms:description "How to get it: Code that processes each sample's LC-MS data (ISDB, SIRIUS/CANOPUS, molecular networks) and builds the RDF graph. Run it to rebuild or extend the graph from your own samples (GPL-3.0)."@en ;
+    dcterms:type am:source-repository ;
+    dcat:accessURL <https://github.com/enpkg/enpkg_full> .
+
+:enpkg-v0-1-0
+    a dcat:Dataset ;
+    dcterms:title "ENPKG from 1,600 plant extracts (RDF dump)"@en ;
+    dcterms:description "Turtle snapshot of the graph built from the LC-MS analysis and anti-trypanosomatid screening of the 1,600 plant extract library. It is the dataset described in Gaudry et al. 2024, ACS Central Science, https://doi.org/10.1021/acscentsci.3c00800."@en ;
+    dcat:version "v0.1.0" ;
+    dcterms:publisher :publisher-source ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dcat:distribution :dist-enpkg-1-600-plant-extracts-on .
+
+:dist-enpkg-1-600-plant-extracts-on
+    a dcat:Distribution ;
+    dcterms:title "ENPKG 1,600 plant extracts on Zenodo (v0.1.0, 2023-04-13)"@en ;
+    dcterms:description "How to get it: 17 Turtle files, about 0.26 GB. Download them from the record or run `zenodo_get 10.5281/zenodo.7824642`, then load them into any triple store. The concept DOI 10.5281/zenodo.7215465 always resolves to the latest version. CC BY 4.0."@en ;
+    dcterms:type am:rdf-dump ;
+    dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> ;
+    dcat:downloadURL <https://doi.org/10.5281/zenodo.7824642> ;
+    dcat:accessURL <https://doi.org/10.5281/zenodo.7824642> .
+
+:publisher-source a foaf:Organization ; foaf:name "COMMONS Lab, University of Fribourg"@en ; foaf:homepage <https://www.unifr.ch/bio/en/groups/allard/> .
+:publisher-curator a foaf:Person ; foaf:name "Andra Waagmeester" ; foaf:homepage <https://orcid.org/0000-0001-9773-4008> .

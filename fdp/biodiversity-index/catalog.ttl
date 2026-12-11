@@ -20,7 +20,7 @@
     dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
     dcat:landingPage <https://koetai.github.io/biodiversity-fdp/> ;
     pim:persistencePolicy <https://github.com/Koetai/biodiversity-fdp/blob/main/PERSISTENCE.md> ;
-    dcterms:modified "2026-11-29"^^xsd:date ;
+    dcterms:modified "2026-12-11"^^xsd:date ;
     dcterms:hasPart <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/biodiversity-index/contributors.ttl> ;
     dcterms:references <https://koetai.semscape.org/mangal> , <https://koetai.semscape.org/fdp> ;
     # The catalog documents themselves, for clients that follow LDP containment.
@@ -32,7 +32,8 @@
         <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/uniprot-fdp/catalog.ttl> ,
         <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/openstreetmap-fdp/catalog.ttl> ,
         <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/geonames-fdp/catalog.ttl> ,
-        <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/flair-gg-fdp/catalog.ttl> ;
+        <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/flair-gg-fdp/catalog.ttl> ,
+        <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/enpkg-fdp/catalog.ttl> ;
     fdp:hasCatalog
         <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/inaturalist-fdp/catalog.ttl#catalog> ,
         <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/gbif-fdp/catalog.ttl#catalog> ,
@@ -41,6 +42,7 @@
         <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/uniprot-fdp/catalog.ttl#catalog> ,
         <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/openstreetmap-fdp/catalog.ttl#catalog> ,
         <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/geonames-fdp/catalog.ttl#catalog> ,
-        <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/flair-gg-fdp/catalog.ttl#catalog> .
+        <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/flair-gg-fdp/catalog.ttl#catalog> ,
+        <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/enpkg-fdp/catalog.ttl#catalog> .
 
 :publisher-curator a foaf:Person ; foaf:name "Andra Waagmeester" ; foaf:homepage <https://orcid.org/0000-0001-9773-4008> .
