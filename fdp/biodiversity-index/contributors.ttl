@@ -9,7 +9,7 @@
 # Do not edit by hand; it is rewritten on every deploy.
 
 <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/biodiversity-index/>
-    dcterms:contributor :contributor-andrawaag , :contributor-markwilkinson , :contributor-claude .
+    dcterms:contributor :contributor-andrawaag , :contributor-markwilkinson , :contributor-oolonek , :contributor-claude .
 
 <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/bhl-fdp/catalog.ttl#catalog>
     dcterms:creator :contributor-andrawaag ;
@@ -64,6 +64,17 @@
     foaf:depiction <https://avatars.githubusercontent.com/u/986414?v=4> .
 
 <https://github.com/markwilkinson> a foaf:OnlineAccount ; foaf:accountServiceHomepage <https://github.com> ; foaf:accountName "markwilkinson" .
+
+:contributor-oolonek
+    a foaf:Person, prov:Agent ;
+    foaf:name "Pierre-Marie Allard" ;
+    foaf:nick "oolonek" ;
+    foaf:account <https://github.com/oolonek> ;
+    owl:sameAs <http://www.wikidata.org/entity/Q56451301> ;
+    owl:sameAs <https://orcid.org/0000-0003-3389-2191> ;
+    foaf:depiction <https://avatars.githubusercontent.com/u/2760049?v=4> .
+
+<https://github.com/oolonek> a foaf:OnlineAccount ; foaf:accountServiceHomepage <https://github.com> ; foaf:accountName "oolonek" .
 
 :contributor-claude
     a foaf:Person, prov:Agent ;
