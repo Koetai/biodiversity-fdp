@@ -10,6 +10,7 @@
 
 <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/enpkg-fdp/>
     a fdp:MetadataService, r3d:Repository ;
+    <http://www.w3.org/2000/10/swap/pim/doc#persistencePolicy> <https://github.com/Koetai/biodiversity-fdp/blob/main/PERSISTENCE.md> ;
     dcterms:title "ENPKG - Experimental Natural Products Knowledge Graph FAIR Data Point — Data Platter"@en ;
     # Both addresses identify it: the canonical IRI and the website that serves it (FAIR tests use the latter).
     dcterms:identifier "https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/enpkg-fdp/" , "https://koetai.github.io/biodiversity-fdp/fdp/enpkg-fdp/catalog.ttl" ;

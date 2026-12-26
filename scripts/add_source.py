@@ -27,7 +27,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from fdpconfig import BASE_IRI, INDEX_FILE as INDEX, INDEX_FOLDER, NAME, ROOT  # noqa: E402
+from fdpconfig import BASE_IRI, CONFIG, INDEX_FILE as INDEX, INDEX_FOLDER, NAME, REPOSITORY, ROOT  # noqa: E402
 from add_identifiers import website_address  # noqa: E402
 
 VOCAB = ROOT / "fdp" / "vocab" / "access-methods.ttl"
@@ -166,6 +166,7 @@ def catalog_ttl(s, base, today):
     # Both addresses identify it: the canonical IRI and the website that serves it (FAIR tests use the latter).
     dcterms:identifier "{base}{folder}/" , "{website_address(f"{base}{folder}/catalog.ttl")}" ;
     dcterms:publisher :publisher-source ;
+    <http://www.w3.org/2000/10/swap/pim/doc#persistencePolicy> <https://github.com/{REPOSITORY}/blob/{CONFIG.get('branch', 'main')}/PERSISTENCE.md> ;
     dcterms:modified "{today}"^^xsd:date ;
     fdp:hasCatalog <{base}{folder}/catalog.ttl#catalog> .
 

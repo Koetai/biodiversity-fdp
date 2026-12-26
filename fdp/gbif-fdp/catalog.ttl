@@ -12,6 +12,7 @@
 
 <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/gbif-fdp/>
     a fdp:MetadataService, r3d:Repository ;
+    <http://www.w3.org/2000/10/swap/pim/doc#persistencePolicy> <https://github.com/Koetai/biodiversity-fdp/blob/main/PERSISTENCE.md> ;
     dcterms:title "GBIF FAIR Data Point — Data Platter"@en ;
     dcterms:publisher :publisher-curator ;
     dcterms:modified "2026-11-29"^^xsd:date ;
