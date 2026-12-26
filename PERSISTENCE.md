@@ -10,7 +10,7 @@ This policy covers the Data Platter metadata in this repository: the Turtle file
 
 ## Where it is served
 
-- **Canonical IRIs:** `https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/…`
+- **Canonical IRIs:** `https://w3id.org/biodiversity-fdp/…`, persistent identifiers that [w3id.org](https://w3id.org) redirects to the website copy
 - **Website copy:** <https://koetai.github.io/biodiversity-fdp/fdp/…>, served as `text/turtle`
 
 If the repository moves, every IRI is rewritten with `scripts/set-base.sh`. The move is announced in the README, and the old repository is kept as an archived redirect where GitHub allows it.

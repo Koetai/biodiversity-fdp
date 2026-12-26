@@ -24,10 +24,9 @@ the standard library; metadata/federate need Node.js (npx).
 """
 import argparse, json, shutil, subprocess, sys, urllib.parse, urllib.request
 
-INDEX = ("https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/"
-         "fdp/biodiversity-index/catalog.ttl")
-MIRRORS = [("https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/",
-            "https://koetai.github.io/biodiversity-fdp/")]
+INDEX = "https://w3id.org/biodiversity-fdp/biodiversity-index/catalog.ttl"
+MIRRORS = [("https://w3id.org/biodiversity-fdp/",
+            "https://koetai.github.io/biodiversity-fdp/fdp/")]
 UA = "biodiversity-fdp-skill/1.0 (+https://koetai.github.io/biodiversity-fdp/)"
 
 

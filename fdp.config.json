@@ -4,7 +4,7 @@
   "repository": "Koetai/biodiversity-fdp",
   "branch": "main",
   "siteUrl": "https://koetai.github.io/biodiversity-fdp/",
-  "baseIri": "https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/",
+  "baseIri": "https://w3id.org/biodiversity-fdp/",
   "indexFolder": "biodiversity-index",
   "headline": "Every way to get *biodiversity* data",
   "description": "Every way to get biodiversity data: a FAIR Data Point over iNaturalist, GBIF, BHL, Plazi, UniProt, OpenStreetMap, GeoNames and the FLAIR-GG germplasm banks.",

@@ -5,24 +5,24 @@
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 @prefix fdp:     <https://w3id.org/fdp/fdp-o#> .
 @prefix r3d:     <http://www.re3data.org/schema/3-0#> .
-@prefix am:      <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/vocab/access-methods.ttl#> .
-@prefix :        <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/enpkg-fdp/> .
+@prefix am:      <https://w3id.org/biodiversity-fdp/vocab/access-methods.ttl#> .
+@prefix :        <https://w3id.org/biodiversity-fdp/enpkg-fdp/> .
 
-<https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/enpkg-fdp/>
+<https://w3id.org/biodiversity-fdp/enpkg-fdp/>
     a fdp:MetadataService, r3d:Repository ;
     dcterms:title "ENPKG - Experimental Natural Products Knowledge Graph FAIR Data Point — Data Platter"@en ;
     # Both addresses identify it: the canonical IRI and the website that serves it (FAIR tests use the latter).
-    dcterms:identifier "https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/enpkg-fdp/" , "https://koetai.github.io/biodiversity-fdp/fdp/enpkg-fdp/catalog.ttl" ;
+    dcterms:identifier "https://w3id.org/biodiversity-fdp/enpkg-fdp/" , "https://koetai.github.io/biodiversity-fdp/fdp/enpkg-fdp/catalog.ttl" ;
     dcterms:publisher :publisher-source ;
     dcterms:modified "2026-12-11"^^xsd:date ;
-    fdp:hasCatalog <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/enpkg-fdp/catalog.ttl#catalog> .
+    fdp:hasCatalog <https://w3id.org/biodiversity-fdp/enpkg-fdp/catalog.ttl#catalog> .
 
-<https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/enpkg-fdp/catalog.ttl> foaf:primaryTopic <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/enpkg-fdp/> .
+<https://w3id.org/biodiversity-fdp/enpkg-fdp/catalog.ttl> foaf:primaryTopic <https://w3id.org/biodiversity-fdp/enpkg-fdp/> .
 
-<https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/enpkg-fdp/catalog.ttl#catalog>
+<https://w3id.org/biodiversity-fdp/enpkg-fdp/catalog.ttl#catalog>
     a dcat:Catalog ;
     dcterms:title "ENPKG - Experimental Natural Products Knowledge Graph"@en ;
-    dcterms:identifier "https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/enpkg-fdp/catalog.ttl#catalog" , "https://koetai.github.io/biodiversity-fdp/fdp/enpkg-fdp/catalog.ttl#catalog" ;
+    dcterms:identifier "https://w3id.org/biodiversity-fdp/enpkg-fdp/catalog.ttl#catalog" , "https://koetai.github.io/biodiversity-fdp/fdp/enpkg-fdp/catalog.ttl#catalog" ;
     dcterms:description "RDF knowledge graph that links natural-product extracts (source taxon, plant part, bioactivity screening results) to their untargeted LC-MS/MS metabolomics features and to the structural (SIRIUS/CSI:FingerID, ISDB) and chemical-class (CANOPUS) annotations computed for each feature, with links out to Wikidata and ChEMBL. It currently holds about 3,860 LC-MS analyses from three MassIVE datasets, including the 1,600 plant extracts of the Pierre Fabre library (MSV000087728) and 337 Korean medicinal plants (MSV000093464)."@en ;
     dcterms:publisher :publisher-source ;
     dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;

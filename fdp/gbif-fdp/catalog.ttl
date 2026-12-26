@@ -7,17 +7,17 @@
 @prefix fdp:     <https://w3id.org/fdp/fdp-o#> .
 @prefix r3d:     <http://www.re3data.org/schema/3-0#> .
 @prefix ft:      <http://publications.europa.eu/resource/authority/file-type/> .
-@prefix am:      <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/vocab/access-methods.ttl#> .
-@prefix :        <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/gbif-fdp/> .
+@prefix am:      <https://w3id.org/biodiversity-fdp/vocab/access-methods.ttl#> .
+@prefix :        <https://w3id.org/biodiversity-fdp/gbif-fdp/> .
 
-<https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/gbif-fdp/>
+<https://w3id.org/biodiversity-fdp/gbif-fdp/>
     a fdp:MetadataService, r3d:Repository ;
     dcterms:title "GBIF FAIR Data Point — Data Platter"@en ;
     dcterms:publisher :publisher-curator ;
     dcterms:modified "2026-11-29"^^xsd:date ;
-    fdp:hasCatalog <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/gbif-fdp/catalog.ttl#catalog> .
+    fdp:hasCatalog <https://w3id.org/biodiversity-fdp/gbif-fdp/catalog.ttl#catalog> .
 
-<https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/gbif-fdp/catalog.ttl#catalog>
+<https://w3id.org/biodiversity-fdp/gbif-fdp/catalog.ttl#catalog>
     a dcat:Catalog ;
     dcterms:title "GBIF — Global Biodiversity Information Facility"@en ;
     dcterms:description "Occurrence records aggregated from tens of thousands of publishers, and the GBIF Backbone Taxonomy. Native access on gbif.org and api.gbif.org, monthly Parquet snapshots on AWS Open Data, and an RDF copy queryable with SPARQL on QLever."@en ;
@@ -210,6 +210,6 @@
 :publisher-curator   a foaf:Person ; foaf:name "Andra Waagmeester" ; foaf:homepage <https://orcid.org/0000-0001-9773-4008> .
 
 # Identifiers that FAIR tests look for: the canonical IRI and the address on the website.
-<https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/gbif-fdp/> dcterms:identifier "https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/gbif-fdp/" , "https://koetai.github.io/biodiversity-fdp/fdp/gbif-fdp/catalog.ttl" .
-<https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/gbif-fdp/catalog.ttl#catalog> dcterms:identifier "https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/gbif-fdp/catalog.ttl#catalog" , "https://koetai.github.io/biodiversity-fdp/fdp/gbif-fdp/catalog.ttl#catalog" .
-<https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/gbif-fdp/catalog.ttl> foaf:primaryTopic <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/gbif-fdp/> .
+<https://w3id.org/biodiversity-fdp/gbif-fdp/> dcterms:identifier "https://w3id.org/biodiversity-fdp/gbif-fdp/" , "https://koetai.github.io/biodiversity-fdp/fdp/gbif-fdp/catalog.ttl" .
+<https://w3id.org/biodiversity-fdp/gbif-fdp/catalog.ttl#catalog> dcterms:identifier "https://w3id.org/biodiversity-fdp/gbif-fdp/catalog.ttl#catalog" , "https://koetai.github.io/biodiversity-fdp/fdp/gbif-fdp/catalog.ttl#catalog" .
+<https://w3id.org/biodiversity-fdp/gbif-fdp/catalog.ttl> foaf:primaryTopic <https://w3id.org/biodiversity-fdp/gbif-fdp/> .

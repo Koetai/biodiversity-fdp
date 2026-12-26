@@ -44,7 +44,7 @@ Each distribution carries:
 - `dcat:mediaType` as an IANA IRI, and `dcterms:format` from the EU file-type authority.
 - `prov:wasDerivedFrom` when the distribution is a copy or a conversion of another one.
 
-URIs resolve as `https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/{folder}/`.
+URIs resolve as `https://w3id.org/biodiversity-fdp/{folder}/`.
 
 ## Adding a data source
 
