@@ -9,8 +9,8 @@ Data Platter (formerly Biodiversity FDP) at https://koetai.github.io/biodiversit
 biodiversity infrastructures. **The catalog files are the source of truth** — read
 them instead of relying on memory, because endpoints, snapshots, and counts change.
 
-- Index: `https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/biodiversity-index/catalog.ttl`
-- One sub-catalog per resource: `.../fdp/{name}-fdp/catalog.ttl`
+- Index: `https://w3id.org/biodiversity-fdp/biodiversity-index/catalog.ttl`
+- One sub-catalog per resource: `.../{name}-fdp/catalog.ttl`
   (`inaturalist`, `gbif`, `bhl`, `plazi`, `uniprot`, `openstreetmap`, `geonames`, `flair-gg`)
 - Same files on `https://koetai.github.io/biodiversity-fdp/fdp/...` as a mirror.
 
