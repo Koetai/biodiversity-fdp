@@ -91,7 +91,7 @@
     dcterms:description "Turtle snapshot of the graph built from the LC-MS analysis and anti-trypanosomatid screening of the 1,600 plant extract library. It is the dataset described in Gaudry et al. 2024, ACS Central Science, https://doi.org/10.1021/acscentsci.3c00800."@en ;
     dcat:version "v0.1.0" ;
     dcterms:publisher :publisher-source ;
-    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcat:distribution :dist-enpkg-1-600-plant-extracts-on .
 
 :dist-enpkg-1-600-plant-extracts-on
