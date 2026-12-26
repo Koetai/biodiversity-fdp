@@ -68,7 +68,7 @@ jobs:
             rm -rf "$RUNNER_TEMP/fair"
             gh run download "$run" -n fair-report -D "$RUNNER_TEMP/fair" 2>/dev/null || continue
             # Manual runs may assess another FDP; publish only reports about this site.
-            if python -c "import json,sys; sys.exit(json.load(open('$RUNNER_TEMP/fair/report.json'))['start'] != '$(python scripts/fdpconfig.py get siteUrl)')"; then
+            if python -c "import json,sys; sys.exit(json.load(open('$RUNNER_TEMP/fair/report.json'))['start'] != '$(python scripts/fdpconfig.py get fairStart)')"; then
               cp "$RUNNER_TEMP/fair/report.json" _site/fair-report.json
               echo "Published FAIR report from run $run"
               break

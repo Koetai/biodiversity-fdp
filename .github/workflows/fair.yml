@@ -66,16 +66,14 @@ jobs:
 
       - name: Read this FDP's settings
         run: |
-          site=$(python scripts/fdpconfig.py get siteUrl)
-          echo "SITE=$site" >> "$GITHUB_ENV"
-          echo "START=${START_INPUT:-$site}" >> "$GITHUB_ENV"
+          own=$(python scripts/fdpconfig.py get fairStart)
+          echo "OWN=$own" >> "$GITHUB_ENV"
+          echo "START=${START_INPUT:-$own}" >> "$GITHUB_ENV"
           echo "DEPTH=${DEPTH_INPUT:-$(python scripts/fdpconfig.py get fair.depth || echo catalog)}" >> "$GITHUB_ENV"
 
       - name: Walk the FDP and run the FAIR tests
         run: |
-          # Our own canonical IRIs are fetched from the website copy, which serves text/turtle.
-          python scripts/fair_assess.py --start "$START" --depth "$DEPTH" --workers 3 --out fair-report ${FULL:+--full} \
-            --rewrite "$(python scripts/fdpconfig.py get baseIri)=${SITE}fdp/"
+          python scripts/fair_assess.py --start "$START" --depth "$DEPTH" --workers 3 --out fair-report ${FULL:+--full}
           cat fair-report/summary.md >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
@@ -85,5 +83,5 @@ jobs:
           retention-days: 90
 
       - name: Publish on the website
-        if: env.START == env.SITE
+        if: env.START == env.OWN
         run: gh workflow run pages.yml --ref main
