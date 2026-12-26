@@ -16,7 +16,8 @@
     dcterms:contributor :contributor-claude .
 
 <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/enpkg-fdp/catalog.ttl#catalog>
-    dcterms:creator :contributor-oolonek .
+    dcterms:creator :contributor-oolonek ;
+    dcterms:contributor :contributor-andrawaag .
 
 <https://raw.githubusercontent.com/Koetai/biodiversity-fdp/main/fdp/flair-gg-fdp/catalog.ttl#catalog>
     dcterms:creator :contributor-andrawaag ;
