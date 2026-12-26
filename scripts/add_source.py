@@ -288,6 +288,7 @@ LABELS = {
     "publisher": "publisher_name", "publisher website": "publisher_url", "licence": "license",
     "website": "landingPage", "fair data point url": "fdpUrl", "dataset title": "dataset_title",
     "dataset version": "dataset_version", "dataset description": "dataset_description",
+    "dataset licence": "dataset_license",
     "ways to get the data": "distributions",
 }
 
@@ -311,22 +312,26 @@ def spec_from_issue(body):
     if mode == "curated":
         spec["datasets"] = parse_distribution_lines(
             fields.get("distributions", ""), fields.get("dataset_title") or fields.get("title"),
-            fields.get("dataset_version"), fields.get("dataset_description"))
+            fields.get("dataset_version"), fields.get("dataset_description"), fields.get("dataset_license"))
     return spec
 
 
-def parse_distribution_lines(text, title, version, description):
-    """Lines 'method | title | url | how to get it'; '# Dataset title | version | description' starts another dataset."""
+def parse_distribution_lines(text, title, version, description, license=None):
+    """Lines 'method | title | url | how to get it'; '# Dataset title | version | description | licence URL'
+    starts another dataset. A dataset without its own licence gets the licence of the source."""
     text = re.sub(r"^```\w*\s*$", "", text, flags=re.M)
-    datasets = [{"title": title, "version": version, "description": description, "distributions": []}]
+    datasets = [{"title": title, "version": version, "description": description, "license": license, "distributions": []}]
     for raw in text.splitlines():
         line = raw.strip().lstrip("-*").strip()
         if not line:
             continue
         if line.startswith("#"):
             parts = [p.strip() for p in line.lstrip("#").split("|")]
+            if len(parts) > 4 or (len(parts) == 4 and parts[3] and not URL.match(parts[3])):
+                raise SpecError(f"cannot read line {raw!r}: use '# title | version | description | licence URL'")
             datasets.append({"title": parts[0], "version": parts[1] if len(parts) > 1 else None,
-                             "description": parts[2] if len(parts) > 2 else None, "distributions": []})
+                             "description": parts[2] if len(parts) > 2 else None,
+                             "license": parts[3] if len(parts) > 3 else None, "distributions": []})
             continue
         parts = [p.strip() for p in line.split("|")]
         if len(parts) < 3:
@@ -369,6 +374,8 @@ def main():
             lines += [f"- New file `fdp/{folder.name}/catalog.ttl`: {len(s['datasets'])} dataset(s), {n} distribution(s)"]
             for ds in s["datasets"]:
                 lines += [f"  - **{ds['title']}**" + (f" ({ds['version']})" if ds.get("version") else "")]
+                lic = f"<{ds['license']}>" if ds.get("license") else f"<{s['license']}> (from the source)" if s["license"] else "⚠️ none given"
+                lines += [f"    - Licence: {lic}"]
                 lines += [f"    - `{d['method']}` [{d['title']}]({d['url']})" for d in ds["distributions"]]
         else:
             lines += [f"- Links the live FAIR Data Point <{s['fdpUrl']}>; the viewer crawls it in the browser."]
