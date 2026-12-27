@@ -66,6 +66,41 @@ SELECT ?taxon ?name WHERE {
   ?taxon a dwc:Taxon ; rdfs:label ?name .
 }
 LIMIT 20` },
+  // Runs on the BHL endpoint, which calls the others: counting pages there is fast, shipping them out is not.
+  { label: 'Plants of Suriname: chemistry (ENPKG), records (GBIF) and literature (BHL), linked by Wikidata',
+    sources: ['https://koetai.semscape.org/u/0000-0001-9773-4008/bhl/sparql'], q: `PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX enpkg: <https://enpkg.commons-lab.org/kg/>
+PREFIX dwc: <http://rs.tdwg.org/dwc/terms/>
+PREFIX dwciri: <http://rs.tdwg.org/dwc/iri/>
+
+SELECT ?taxon ?name ?gbif_records ?enpkg_samples ?known_compounds
+       (COUNT(DISTINCT ?page) AS ?bhl_pages) WHERE {
+  SERVICE <https://qlever.dev/api/wikidata> {
+    SELECT ?taxon ?name ?gbif_records ?enpkg_samples ?known_compounds WHERE {
+      { SELECT ?taxon ?name ?gbif_records ?enpkg_samples WHERE {
+          # 1. ENPKG: plants whose chemistry was measured
+          SERVICE <https://enpkg.commons-lab.org/graphdb/repositories/ENPKG> {
+            SELECT ?taxon (COUNT(DISTINCT ?m) AS ?enpkg_samples) WHERE {
+              ?m a enpkg:RawMaterial ; enpkg:has_wd_id ?taxon
+            } GROUP BY ?taxon }
+          # 2. Wikidata: from the ENPKG plant to its GBIF number
+          ?taxon wdt:P225 ?name ; wdt:P846 ?gbifId .
+          BIND(IRI(CONCAT("https://www.gbif.org/species/", ?gbifId)) AS ?gbif)
+          # 3. GBIF: plant records from Suriname
+          SERVICE <https://qlever.dev/api/gbif> {
+            SELECT ?gbif (COUNT(?o) AS ?gbif_records) WHERE {
+              ?o dwc:countryCode "SR" ; dwciri:toTaxon ?gbif .
+              ?gbif dwc:kingdom "Plantae"
+            } GROUP BY ?gbif }
+        } ORDER BY DESC(?gbif_records) LIMIT 25 }
+      # Wikidata: compounds reported from the plant
+      OPTIONAL { SELECT ?taxon (COUNT(DISTINCT ?c) AS ?known_compounds) WHERE {
+          ?c wdt:P703 ?taxon } GROUP BY ?taxon }
+    } }
+  # 4. BHL: pages that mention the plant, matched by name
+  OPTIONAL { ?page dwc:scientificName ?name }
+} GROUP BY ?taxon ?name ?gbif_records ?enpkg_samples ?known_compounds
+ORDER BY DESC(?gbif_records)` },
   { label: 'FLAIR-GG: classes used in every germplasm bank (federated)', sources: 'flair-germplasm', q: `SELECT DISTINCT ?class WHERE {
   ?s a ?class .
 }
@@ -197,6 +232,15 @@ function stopQuery() {
   $('q-run').disabled = false; $('q-stop').hidden = true;
 }
 
+// Some endpoints (Koetai nodes) label SPARQL JSON results plain application/json, which Comunica refuses.
+async function fetchSparql(input, init) {
+  const res = await fetch(input, init);
+  if (!res.ok || !/^application\/json\b/i.test(res.headers.get('content-type') || '')) return res;
+  const headers = new Headers(res.headers);
+  headers.set('content-type', 'application/sparql-results+json');
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
+
 async function runQuery() {
   stopQuery();
   const text = $('q-text').value;
@@ -211,7 +255,7 @@ async function runQuery() {
     const engine = await loadComunica();
     setStatus('Running…');
     const sources = chosen.map(s => s === 'fdp' ? getFdpStore() : { type: 'sparql', value: s });
-    const context = { sources, lenient: false };
+    const context = { sources, lenient: false, fetch: fetchSparql };
     if (chosen.includes('fdp')) context.unionDefaultGraph = true;
     const result = await engine.query(text, context);
     if (result.resultType === 'boolean') {
