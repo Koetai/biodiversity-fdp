@@ -21,7 +21,7 @@ There are three ways to add a resource to this FDP. All of them end in a pull re
    access method | title | URL | how to get it
    ```
 
-   Start a line with `# title | version | description` to begin another dataset.
+   Start a line with `# title | version | description | licence URL` to begin another dataset. Datasets often differ in licence (a live graph versus a Zenodo dump, say); one without its own gets the licence of the source.
 3. Submit. The *Add data source from issue* workflow builds `fdp/<id>-fdp/catalog.ttl`, adds it to the index, validates it and opens a pull request. If the repository does not allow Actions to open pull requests, the workflow comments with a one-click link instead.
 4. Wrong or missing values? Edit the issue. The workflow regenerates the branch. If it can't parse the form, it comments with the reason.
 5. A maintainer reviews and merges.
