@@ -445,8 +445,11 @@ function fileButtons(file, live) {
   if (!file) return '';
   if (live) return `<div class="actions"><a class="btn ghost" href="${esc(file)}" target="_blank" rel="noopener">Live FAIR Data Point ↗</a></div>`;
   const out = [`<a class="btn ghost" href="${esc(file)}" target="_blank" rel="noopener">Turtle file</a>`];
-  if (repo && file.startsWith(`https://raw.githubusercontent.com/${repo.org}/${repo.name}/${repo.branch}/`)) {
-    const path = file.split(`/${repo.branch}/`).slice(1).join(`/${repo.branch}/`);
+  // Path in the repository, whatever the base IRI (GitHub raw, w3id, …).
+  const raw = repo && `https://raw.githubusercontent.com/${repo.org}/${repo.name}/${repo.branch}/`;
+  const path = !repo ? null : rawBase && file.startsWith(rawBase) ? 'fdp/' + file.slice(rawBase.length)
+    : file.startsWith(raw) ? file.slice(raw.length) : null;
+  if (path) {
     const gh = `https://github.com/${repo.org}/${repo.name}`;
     out.push(`<a class="btn ghost" href="${esc(`${gh}/edit/${repo.branch}/${path}`)}" target="_blank" rel="noopener">Edit on GitHub</a>`);
     out.push(`<a class="btn ghost" href="${esc(`${gh}/commits/${repo.branch}/${path}`)}" target="_blank" rel="noopener">History</a>`);
@@ -520,7 +523,7 @@ function headlineHtml() {
   return esc(text).replace(/\*([^*]+)\*/g, '<em>$1</em>');
 }
 
-const shortTitle = t => (t || '').split(' — ')[0];
+const shortTitle = t => (t || '').split(/ [—–-] /)[0];
 
 // ── Search ──────────────────────────────────────────────────────────────────
 
@@ -589,13 +592,18 @@ function catalogCredits(c) {
 
 const FAIR_SYMBOL = { pass: '✓', fail: '✗', indeterminate: '–', error: '!' };
 // Report nodes tested by their catalog document map to the viewer's catalog keys.
-const fairKey = n => ((n.guid || '').match(/\/fdp\/([^/]+)\/catalog\.ttl$/) || [])[1] || (n.depth === 0 && !n.parent ? 'index' : null);
+// (…/<key>/ is the source's own FDP record, …/<key>/catalog.ttl#catalog its catalog).
+const fairKey = n => {
+  if (!n.parent) return 'index';
+  const key = ((n.iri || '').match(/\/([^/]+)\/(?:catalog\.ttl(?:#.*)?)?$/) || [])[1];
+  return catalogs.some(c => c.key === key) ? key : null;
+};
 
 function fairLabel(n, i) {
   const key = fairKey(n);
   if (key === 'index') return 'Index';
   const c = key && catalogs.find(x => x.key === key);
-  return c ? shortTitle(c.title) : (n.title || `${n.level || 'node'} ${i + 1}`).slice(0, 18);
+  return c ? shortTitle(c.title) + (n.level === 'catalog' ? ' catalog' : '') : (n.title || `${n.level || 'node'} ${i + 1}`).slice(0, 18);
 }
 
 function fairBadge(key) {
@@ -621,17 +629,19 @@ function showFair() {
       Assessed ${esc(r.generated.slice(0, 10))}, depth: ${esc(r.depth)}${r.mode === 'algorithm' ? ', with the <a href="' + esc(r.service) + '" target="_blank" rel="noopener">FAIR Champion algorithm</a> (all current metrics in one call)' : ''}.
       ${r.reused != null ? `Only resources whose metadata changed are re-assessed: ${r.assessedNow} assessed in this run, ${r.reused} unchanged.` : ''}</p>
     <div class="meta"><span>${tested.length} resources tested</span><span>✓ ${totals.pass} pass</span><span>✗ ${totals.fail} fail</span>
-      <span>– ${totals.indeterminate} indeterminate</span>${totals.error ? `<span>! ${totals.error} test errors</span>` : ''}</div>
+      <span>– ${totals.indeterminate} indeterminate</span>${totals.error ? `<span>! ${totals.error} crashed</span>` : ''}</div>
     ${skipped.length ? `<p style="margin-top:10px">Not tested because their IRIs do not resolve: ${Object.entries(byLevel).map(([k, v]) => `${v} ${esc(k)}${v !== 1 ? 's' : ''}`).join(', ')}.
       Dereferenceable IRIs for every level (e.g. via w3id.org) would let them be assessed too.</p>` : ''}
     ${repo ? `<div class="actions"><a class="btn ghost" href="https://github.com/${esc(repo.org)}/${esc(repo.name)}/actions/workflows/fair.yml" target="_blank" rel="noopener">Assessment runs</a></div>` : ''}
   </div>
-  <section><div class="section-head"><h2>Per test</h2><span class="count">✓ pass · ✗ fail · – indeterminate</span></div>
+  <section><div class="section-head"><h2>Per test</h2><span class="count">✓ pass · ✗ fail · – indeterminate · ! the test crashed, retried next run</span></div>
   <div class="fair-scroll"><table class="fair-grid"><thead><tr><th>Test</th>${tested.map((n, i) =>
       `<th title="${esc((n.title || n.iri) + (n.assessedAt ? ' · assessed ' + n.assessedAt.slice(0, 10) + (n.reused ? ' (unchanged since)' : '') : ''))}"><a href="${fairKey(n) && fairKey(n) !== 'index' ? hrefFor(fairKey(n)) : '#'}">${esc(fairLabel(n, i))}</a></th>`).join('')}</tr></thead><tbody>` +
     r.tests.map(t => `<tr><th><a href="${esc(t.url)}" target="_blank" rel="noopener" title="${esc(t.title || t.id)}">${esc(short(t))}</a></th>` + tested.map(n => {
       const res = n.results[t.id] || {};
-      return `<td class="fair-${esc(res.value || 'none')}" title="${esc(res.summary || res.value || '')}">${FAIR_SYMBOL[res.value] || ''}</td>`;
+      // For a crashed test the service still returns its "not found" verdict, which would mislead.
+      const why = res.value === 'error' ? 'The test itself crashed, so this says nothing about the metadata. It is retried in the next run.' : res.summary || res.value || '';
+      return `<td class="fair-${esc(res.value || 'none')}" title="${esc(why)}">${FAIR_SYMBOL[res.value] || ''}</td>`;
     }).join('') + '</tr>').join('') + `</tbody></table></div></section>`;
   $('view').innerHTML = '<div class="wrap">' + html + '</div>';
 }
