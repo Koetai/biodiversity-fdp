@@ -53,7 +53,7 @@ body:
     id: license
     attributes:
       label: Licence
-      description: "URL of the licence, e.g. https://creativecommons.org/licenses/by/4.0/. Applies to every dataset that has no licence of its own below."
+      description: URL of the licence, e.g. https://creativecommons.org/licenses/by/4.0/
   - type: input
     id: website
     attributes:
@@ -80,11 +80,6 @@ body:
     id: dataset_description
     attributes:
       label: Dataset description
-  - type: input
-    id: dataset_license
-    attributes:
-      label: Dataset licence
-      description: "Curated only. URL; fill in when this dataset's licence differs from the one above."
   - type: textarea
     id: distributions
     attributes:
@@ -93,7 +88,7 @@ body:
         Curated only. One line per way to get the data: `access method | title | URL | how to get it`.
         Access methods: web-portal, rest-api, sparql-endpoint, bulk-download, cloud-object-storage, darwin-core-archive,
         rdf-dump, source-repository, aggregator-mirror, oai-pmh, sql-query, change-feed.
-        Start a line with `# title | version | description | licence URL` to begin another dataset. Leave the licence out if it is the same as above.
+        Start a line with `# title | version | description` to begin another dataset.
       render: text
       placeholder: |
         web-portal | WFO website | https://www.worldfloraonline.org | Search a plant name; each taxon has a wfo- identifier.

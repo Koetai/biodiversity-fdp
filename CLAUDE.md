@@ -1,6 +1,6 @@
 # FDP ecosystem — notes for Claude
 
-A lean FAIR Data Point in Turtle (`fdp/`) with a client-side viewer (`site/`), deployed to GitHub Pages and built from the [FDP ecosystem template](https://github.com/LeanFDP/fdp-ecosystem-template).
+A static FAIR Data Point in Turtle (`fdp/`) with a client-side viewer (`site/`), deployed to GitHub Pages and built from the [FDP ecosystem template](https://github.com/LeanFDP/fdp-ecosystem-template).
 
 - **Instance vs engine.** Everything instance-specific (name, IRIs, theme, logo, maintainer) is in `fdp.config.json`, `fdp/` and `assets/`. Engine files are listed in `.fdp-engine`. Never hardcode instance values in engine files; read them via `scripts/fdpconfig.py`.
 - **House style.** Change the look through `theme` in `fdp.config.json` or `assets/house-style.css` (instance files), never through `site/style.css` (engine). New styling in the engine should use the CSS variables, so the theme and house styles keep working.

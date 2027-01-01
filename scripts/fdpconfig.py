@@ -19,11 +19,6 @@ SITE_URL = CONFIG["siteUrl"]
 NAME = CONFIG["name"]
 REPOSITORY = CONFIG["repository"]
 
-# raw.githubusercontent.com serves Turtle as text/plain, which FAIR harvesters cannot read, so with such a
-# base the website copy is assessed. A resolving base such as a w3id is assessed under its own IRIs.
-BASE_IS_RAW = BASE_IRI.startswith("https://raw.githubusercontent.com/")
-CONFIG["fairStart"] = FAIR_START = SITE_URL if BASE_IS_RAW else f"{BASE_IRI}{INDEX_FOLDER}/"
-
 
 def get(path, default=None):
     node = CONFIG

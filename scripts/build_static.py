@@ -128,7 +128,7 @@ def main():
             continue  # live FDPs are crawled by the viewer, not described here
         cat = ref if hashed else URIRef(f.rsplit("/", 1)[0] + "/catalog")
         if (cat, RDF.type, DCAT.Catalog) in g:
-            entries.append((f.split("#")[0].rsplit("/", 2)[-2], cat))
+            entries.append((f.split("/fdp/", 1)[1].split("/")[0], cat))
     index_text = (ROOT / "fdp" / INDEX_FOLDER / "catalog.ttl").read_text()
     entries.sort(key=lambda e: index_text.find(f"/{e[0]}/catalog.ttl"))
 

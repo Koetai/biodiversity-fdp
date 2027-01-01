@@ -24,9 +24,7 @@ fair/tests.txt one by one instead.
 Assessments are incremental: each resource carries a fingerprint (SHA-256 of the
 document that describes it). Resources whose fingerprint matches the previous
 report (--previous, by default the one published on the site) keep their results
-unless those are older than --max-age-days; --full re-tests everything. A test
-that crashed says nothing about the metadata, so its result is never kept: it is
-retried on its own in this run, and again in the next one if it still crashes.
+unless those are older than --max-age-days; --full re-tests everything.
 
 Outputs report.json and summary.md in --out. The test service is shared
 infrastructure: keep --workers low.
@@ -46,7 +44,7 @@ from rdflib import Graph, Namespace, URIRef
 from rdflib.namespace import DCAT, DCTERMS, RDF, RDFS
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from fdpconfig import BASE_IRI, BASE_IS_RAW, FAIR_START, ROOT, SITE_URL  # noqa: E402
+from fdpconfig import BASE_IRI, ROOT, SITE_URL  # noqa: E402
 FDPO = Namespace("https://w3id.org/fdp/fdp-o#")
 LDP = Namespace("http://www.w3.org/ns/ldp#")
 TEST_API = "https://tests.ostrails.eu/tests/assess/test/"
@@ -205,11 +203,8 @@ class Walker:
                     self.g += cg
                     subject = self.main_subject(cg, cdoc, c)
                     if subject is not None and str(subject) != c and (s, LDP.contains, child) in self.g:
-                        # A contained document: test its main subject under its own IRI when that resolves,
-                        # else (e.g. raw.githubusercontent.com folders) under the document URL.
-                        own = str(subject)
-                        resolves = self.url(own) == own and self.fetch(own)[0] is not None
-                        self.add(own, str(s), child_depth, guid=own if resolves else self.url(c), doc=cdoc)
+                        # A contained document: test the document URL as the GUID of its main subject.
+                        self.add(str(subject), str(s), child_depth, guid=self.url(c), doc=cdoc)
                         queue.append((subject, child_depth))
                         continue
                     self.add(c, str(s), child_depth, guid=self.url(c), doc=cdoc)
@@ -234,18 +229,6 @@ def run_test(test, guid):
     log = val(res.get("ftr:log") or res.get("log")) or ""
     verdicts = [l.strip() for l in log.splitlines() if re.match(r"\s*(SUCCESS|FAILURE|INDETERMINATE)", l)]
     return {"value": value, "summary": (verdicts[-1] if verdicts else "")[:300]}
-
-
-CRASHED = "The test itself crashed, so this says nothing about the metadata. It is retried in the next run."
-
-
-def retry_crashed(nodes, workers):
-    """Run every crashed test again on its own; returns (retried, still crashing)."""
-    jobs = [(n, t) for n in nodes for t, r in n["results"].items() if r["value"] == "error" and t.startswith("test_")]
-    with ThreadPoolExecutor(workers) as ex:
-        for (n, t), r in zip(jobs, ex.map(lambda j: run_test(j[1], j[0]["guid"]), jobs)):
-            n["results"][t] = r if r["value"] != "error" else {"value": "error", "summary": CRASHED}
-    return len(jobs), sum(1 for n, t in jobs if n["results"][t]["value"] == "error")
 
 
 def test_id(url):
@@ -314,7 +297,7 @@ def markdown(report):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--start", default=FAIR_START, help="FDP root, or a web page linking it with rel=describedby (default: siteUrl, or the index IRI when baseIri resolves by itself)")
+    ap.add_argument("--start", default=SITE_URL, help="FDP root, or a web page linking it with rel=describedby (default: siteUrl)")
     ap.add_argument("--rewrite", action="append", default=[], help="FROM=TO prefix rewrite used to fetch and test IRIs")
     ap.add_argument("--depth", choices=list(DEPTH), default="catalog")
     ap.add_argument("--algorithm", default=ALGORITHM, help="FAIR Champion algorithm URL (all metrics in one call)")
@@ -328,13 +311,13 @@ def main():
     ap.add_argument("--out", default="fair-report")
     args = ap.parse_args()
 
-    rewrite = [tuple(r.split("=", 1)) for r in args.rewrite] or ([(BASE_IRI, SITE_URL.rstrip("/") + "/fdp/")] if BASE_IS_RAW else [])
+    rewrite = [tuple(r.split("=", 1)) for r in args.rewrite] or [(BASE_IRI, SITE_URL.rstrip("/") + "/fdp/")]
     walker = Walker(rewrite, DEPTH[args.depth], args.max_nodes)
     nodes = list(walker.walk(args.start).values())
     print(f"walked {len(nodes)} nodes: " + ", ".join(f"{v} {k}" for k, v in Counter(n['level'] or '?' for n in nodes).items()), file=sys.stderr)
 
     now = datetime.datetime.now(datetime.timezone.utc)
-    previous = {} if args.full else load_previous(args.previous or (SITE_URL + "fair-report.json" if args.start == FAIR_START else "none"))
+    previous = {} if args.full else load_previous(args.previous or (SITE_URL + "fair-report.json" if args.start == SITE_URL else "none"))
     prev_nodes = {n.get("guid"): n for n in previous.get("nodes", []) if n.get("guid")}
     tests = previous.get("tests", []) if previous.get("mode", "algorithm" if not args.per_test else "tests") == ("tests" if args.per_test else "algorithm") else []
 
@@ -342,7 +325,7 @@ def main():
         p = prev_nodes.get(n["guid"])
         if not p or not p.get("results") or not n.get("fingerprint") or p.get("fingerprint") != n["fingerprint"]:
             return None
-        if "algorithm" in p["results"]:      # the whole assessment failed; single crashed tests are retried below
+        if any(r.get("summary", "").startswith(("test service error", "assessment service error")) for r in p["results"].values()):
             return None
         try:
             age = now - datetime.datetime.fromisoformat(p.get("assessedAt") or previous["generated"])
@@ -383,9 +366,6 @@ def main():
                 if ftr:
                     (out / "ftr" / (hashlib.sha1(n["guid"].encode()).hexdigest()[:16] + ".jsonld")).write_text(ftr)
                     n["ftr"] = f"ftr/{hashlib.sha1(n['guid'].encode()).hexdigest()[:16]}.jsonld"
-    retried, crashing = retry_crashed(nodes, args.workers)
-    if retried:
-        print(f"retried {retried} crashed tests; {crashing} still crash", file=sys.stderr)
     for n in nodes:
         c = Counter(r["value"] for r in n["results"].values())
         n["score"] = {"pass": c["pass"], "fail": c["fail"], "indeterminate": c["indeterminate"], "error": c["error"], "total": len(n["results"])}

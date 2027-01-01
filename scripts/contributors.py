@@ -56,6 +56,15 @@ def repo_slug():
     return m.group(1)
 
 
+def template_history_end():
+    """The commit that turned a copy of the template into this FDP ("Initialise this FDP from the
+    template", made by scripts/init.py's deploy run), or None in the template itself. A copy that kept
+    the template's git history would otherwise credit the template's authors as this FDP's creators
+    and contributors; their work is credited by the template's own repository and LICENSE."""
+    sha = sh("git", "log", "-1", "--format=%H", "--grep=^Initialise this FDP from the template").strip()
+    return sha or None
+
+
 def token():
     for var in ("GH_TOKEN", "GITHUB_TOKEN"):
         if os.environ.get(var):
@@ -237,7 +246,9 @@ def main():
                 git_name[a["login"]] = name
 
     # Walk local history (oldest first) for files touched per commit.
-    log = sh("git", "log", "--reverse", "--no-merges", "--format=%x1e%H%x1f%aI%x1f%B%x1f", "--name-only", "--", "fdp")
+    since = template_history_end()
+    own = [f"{since}..HEAD"] if since else []
+    log = sh("git", "log", *own, "--reverse", "--no-merges", "--format=%x1e%H%x1f%aI%x1f%B%x1f", "--name-only", "--", "fdp")
     catalogs = {}
     for entry in filter(None, log.split("\x1e")):
         sha, date, message, files = (entry.split("\x1f") + ["", "", "", ""])[:4]
@@ -261,9 +272,15 @@ def main():
                 p["catalogs"].append(folder)
 
     # Commit counts over the whole repository (site, scripts and data alike).
-    for c in api(f"/repos/{repo}/contributors?per_page=100"):
-        if not is_bot(c.get("login"), c.get("type")):
-            person(c["login"], c.get("avatar_url"), c.get("html_url"))["commits"] = c["contributions"]
+    if since:   # a copy of the template: count only this FDP's own commits
+        for sha in sh("git", "log", *own, "--format=%H").split():
+            login, kind, avatar, url = sha_login.get(sha, (None, None, None, None))
+            if not is_bot(login, kind):
+                person(login, avatar, url)["commits"] += 1
+    else:
+        for c in api(f"/repos/{repo}/contributors?per_page=100"):
+            if not is_bot(c.get("login"), c.get("type")):
+                person(c["login"], c.get("avatar_url"), c.get("html_url"))["commits"] = c["contributions"]
 
     # Merged pull requests (not the bot's own data-source PRs; their requester is credited above).
     for pr in api(f"/repos/{repo}/pulls?state=closed&per_page=100"):
